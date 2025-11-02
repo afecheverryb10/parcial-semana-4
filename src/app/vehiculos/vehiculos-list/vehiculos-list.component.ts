@@ -16,6 +16,19 @@ export class VehiculosListComponent implements OnInit {
       this.vehiculos = vehiculos;
     });
   }
+  getVehiculosCountByMarca(): { marca: string; count: number }[] {
+    const countByMarca = this.vehiculos.reduce((acc, vehiculo) => {
+      acc[vehiculo.marca] = (acc[vehiculo.marca] || 0) + 1;
+      return acc;
+    }, {} as { [marca: string]: number });
+
+    // Convertimos el objeto resultante en un arreglo
+    return Object.entries(countByMarca).map(([marca, count]) => ({
+      marca,
+      count,
+    }));
+  }
+
   ngOnInit() {
     this.getVehiculos();
   }

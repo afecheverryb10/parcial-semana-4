@@ -1,18 +1,29 @@
-<table class="table">
-  <thead>
-    <tr>
-      <th scope="col">#</th>
-      <th scope="col">Marca</th>
-      <th scope="col">Línea</th>
-      <th scope="col">Modelo</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr *ngFor="let vehiculo of vehiculos">
-      <th scope="row">{{ vehiculo.id }}</th>
-      <td>{{ vehiculo.marca }}</td>
-      <td>{{ vehiculo.linea }}</td>
-      <td>{{ vehiculo.modelo }}</td>
-    </tr>
-  </tbody>
-</table>
+<div class="container">
+  <img class="img-fluid logo" src="/assets/titulo.png" alt="titulo de la aplicación"/>
+  <hr class="border-5"/>  
+  <img class="img-fluid" src="/assets/imagen.png" alt="imagen del carro"/>
+  <div class="col-lg-6 pb-2">
+    <table class="table ">
+      <thead class="table-dark">
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Marca</th>
+          <th scope="col">Línea</th>
+          <th scope="col">Modelo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let vehiculo of vehiculos">
+          <th scope="row">{{ vehiculo.id }}</th>
+          <td>{{ vehiculo.marca }}</td>
+          <td>{{ vehiculo.linea }}</td>
+          <td>{{ vehiculo.modelo }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="mt-4">
+    <p class="mb-0" *ngFor="let marca of getVehiculosCountByMarca()">Total {{ marca.marca }}: {{ marca.count }}</p>
+  </div>
+  <p class="text-center mt-5 pt-5">Contact us: +57 3102105253 - info&#64;tusegundazo.com - &#64;tusegundazo</p>
+</div>
